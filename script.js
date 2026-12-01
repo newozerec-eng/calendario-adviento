@@ -341,7 +341,37 @@ function prepararModoPrueba() {
 
 
 /* ---------------------------------------------------------
-   10. ARRANQUE
+   10. RECARGA AUTOMÁTICA AL CAMBIAR DE DÍA
+   Si deja la página abierta y pasa la medianoche, se recarga sola
+   para desbloquear la parada nueva.
+   --------------------------------------------------------- */
+
+// El día real en que se cargó la página (por ejemplo "Thu Dec 03 2026")
+const DIA_AL_CARGAR = new Date().toDateString();
+
+function comprobarCambioDeDia() {
+  // Si tiene una parada abierta (por ejemplo viendo el vídeo), no la interrumpe:
+  // ya se recargará al cerrarla o al volver a la página.
+  if (ventana.open) return;
+  if (new Date().toDateString() !== DIA_AL_CARGAR) {
+    window.location.reload();
+  }
+}
+
+// Cuando vuelve a la pestaña (desbloquea el móvil, cambia de app...)
+document.addEventListener("visibilitychange", function () {
+  if (!document.hidden) comprobarCambioDeDia();
+});
+
+// Al cerrar una parada
+ventana.addEventListener("close", comprobarCambioDeDia);
+
+// Y además una vez por minuto, por si está mirando la página justo a medianoche
+setInterval(comprobarCambioDeDia, 60 * 1000);
+
+
+/* ---------------------------------------------------------
+   11. ARRANQUE
    --------------------------------------------------------- */
 
 prepararModoPrueba();

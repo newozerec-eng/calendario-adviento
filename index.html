@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Pide a Google y compañía que no indexen la página -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#050b1f">
+  <title>Para Carli</title>
+
+  <!-- Tipografías (Google Fonts). Si no cargan, se usan las del sistema. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Copos de nieve (los crea script.js) -->
+  <div class="nieve" aria-hidden="true"></div>
+
+  <!-- ============ BARRA DE PRUEBA ============
+       Solo aparece si en script.js pones MODO_PRUEBA = true.
+       Antes de enviársela puedes borrar este bloque entero. -->
+  <div id="barra-prueba" class="barra-prueba" hidden>
+    <strong>Modo prueba</strong>
+    <input type="date" id="fecha-prueba" aria-label="Fecha simulada">
+    <button type="button" id="hoy-real">Hoy real</button>
+    <button type="button" id="borrar-datos">Borrar vistos</button>
+  </div>
+  <!-- ============ FIN BARRA DE PRUEBA ============ -->
+
+  <header class="cabecera">
+    <div class="luna" aria-hidden="true"></div>
+    <p class="antetitulo">Calendario de adviento</p>
+    <h1>Para Carli</h1>
+    <p class="subtitulo">Sigue el camino nevado hasta la casa</p>
+    <p class="estado" id="estado"></p>
+  </header>
+
+  <main>
+    <!-- El camino: script.js dibuja aquí la línea y las 7 paradas -->
+    <div class="camino" id="camino">
+      <svg class="camino-svg" id="camino-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+      <!-- La casita del final. Su ventana se enciende el día 24. -->
+      <button type="button" class="casita" id="casita" aria-label="La casita">
+        <svg viewBox="0 0 200 170" aria-hidden="true">
+          <ellipse cx="100" cy="158" rx="98" ry="14" fill="#eef3ff"/>
+          <rect x="128" y="34" width="18" height="40" fill="#141c38"/>
+          <rect x="125" y="30" width="24" height="8" rx="4" fill="#eef3ff"/>
+          <rect x="42" y="76" width="116" height="80" fill="#24386b"/>
+          <polygon points="26,82 100,24 174,82" fill="#141c38"/>
+          <path d="M28 80 L100 25 L172 80" fill="none" stroke="#eef3ff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect class="ventanita" x="54" y="96" width="26" height="24" rx="3"/>
+          <rect class="ventanita" x="120" y="96" width="26" height="24" rx="3"/>
+          <path d="M67 96 V120 M54 108 H80 M133 96 V120 M120 108 H146" stroke="#141c38" stroke-width="2"/>
+          <rect x="88" y="112" width="24" height="44" rx="12" fill="#0d1530"/>
+          <circle cx="106" cy="135" r="2" fill="#e9c77b"/>
+        </svg>
+      </button>
+    </div>
+  </main>
+
+
+  <!-- Mensaje corto que aparece al tocar una parada cerrada -->
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <!-- Ventana donde se abre cada parada -->
+  <dialog class="ventana" id="ventana">
+    <button type="button" class="cerrar" id="cerrar" aria-label="Cerrar">&times;</button>
+    <div class="ventana-interior" id="ventana-contenido"></div>
+  </dialog>
+
+
+  <!-- =====================================================================
+       CONTENIDO DE LAS PARADAS
+       Cada <template id="parada-N"> es lo que se ve al abrir la parada N.
+       Edítalo como HTML normal. No cambies los id="parada-N".
+       OJO: todo lo que escribas aquí se puede ver con "ver código fuente",
+       aunque la parada esté cerrada. Lee la explicación que te di.
+       ===================================================================== -->
+
+  <!-- PARADA 1 · 1 de diciembre · Cartita de bienvenida -->
+  <template id="parada-1">
+    <p class="ventana-fecha">1 de diciembre</p>
+    <h2>Bienvenida, Carli</h2>
+    <div class="carta">
+      <p>Carli:</p>
+      <p>Tranquila que te lo explico todo ahora. Simplemente queria hacerte un pequeño detalle ahora q se acerca navidad porque yo muy bueno con los regalos no soy, asi que aqui tienes esto que se supone que es un intento de calendario de adviento</p>
+      <p>Funciona así: en el camino hay siete paradas. Cada una se abre en su día: el 1, el 4, el 8, el 12, el 16, el 20 y el 24 de diciembre. Si una tiene candado, toca esperar un poquito.</p>
+      <p>Las que ya estén abiertas puedes volver a verlas siempre que quieras. Y cuando haya una nueva, brillará más que las demás.</p>
+      <p>La última te lleva hasta la casa del final. Ahí te espera una sorpresa asi un poco mejor, pero t vas a tener q esperar unos cuantos dias.</p>
+      <p>Vuelve de vez en cuando si es q te apetece, y si no pues nada. espero que te guste.</p>
+      <p class="firma">Te quiero muchísimo,<br>Marcos</p>
+    </div>
+  </template>
+
+  <!-- PARADA 2 · 4 de diciembre · Nuestra historia en fotos
+       Pon tus fotos en assets/fotos/ y cambia el src (por ejemplo foto-1.jpg).
+       Para añadir otra foto, copia un bloque <figure> entero. -->
+  <template id="parada-2">
+    <p class="ventana-fecha">4 de diciembre</p>
+    <h2>Nuestra historia</h2>
+    <div class="galeria">
+      <figure>
+        <img src="assets/fotos/foto-1.svg" alt="Nuestra primera foto juntos" loading="lazy">
+        <figcaption>Aquí empezó todo (texto de ejemplo)</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/fotos/foto-2.svg" alt="Nuestro primer viaje" loading="lazy">
+        <figcaption>Nuestro primer viaje (texto de ejemplo)</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/fotos/foto-3.svg" alt="Un día cualquiera que fue perfecto" loading="lazy">
+        <figcaption>Un día cualquiera que fue perfecto (texto de ejemplo)</figcaption>
+      </figure>
+    </div>
+  </template>
+
+  <!-- PARADA 3 · 8 de diciembre · Playlist
+       Copia un <li> entero para añadir canciones. En href pon el enlace
+       de Spotify / YouTube de la canción. -->
+  <template id="parada-3">
+    <p class="ventana-fecha">8 de diciembre</p>
+    <h2>Nuestra playlist</h2>
+    <ol class="playlist">
+      <li>
+        <span class="cancion">Título de la canción</span>
+        <span class="artista">Artista</span>
+        <span class="frase">Una frase de por qué me recuerda a ti.</span>
+        <a href="#" target="_blank" rel="noopener">Escuchar</a>
+      </li>
+      <li>
+        <span class="cancion">Otra canción</span>
+        <span class="artista">Artista</span>
+        <span class="frase">La que sonaba aquella noche.</span>
+        <a href="#" target="_blank" rel="noopener">Escuchar</a>
+      </li>
+      <li>
+        <span class="cancion">Una más</span>
+        <span class="artista">Artista</span>
+        <span class="frase">La que cantas fatal y me encanta.</span>
+        <a href="#" target="_blank" rel="noopener">Escuchar</a>
+      </li>
+    </ol>
+    <!-- Si prefieres la playlist entera, pega aquí el código "Insertar" de Spotify (un <iframe>). -->
+  </template>
+
+  <!-- PARADA 4 · 12 de diciembre · Carta pequeña de agradecimiento -->
+  <template id="parada-4">
+    <p class="ventana-fecha">12 de diciembre</p>
+    <h2>Gracias</h2>
+    <div class="carta">
+      <p>Carli:</p>
+      <p>Gracias por… (texto de ejemplo: escribe aquí tres o cuatro cosas concretas que le agradeces).</p>
+      <p class="firma">Te quiero,<br>[tu nombre]</p>
+    </div>
+  </template>
+
+  <!-- PARADA 5 · 16 de diciembre · Vídeo o audio
+       1) Pon el archivo en assets/ (por ejemplo assets/video.mp4).
+       2) Borra el div "media-hueco" y quita las marcas de comentario
+          (los símbolos de apertura y cierre) del vídeo o del audio que uses. -->
+  <template id="parada-5">
+    <p class="ventana-fecha">16 de diciembre</p>
+    <h2>Un mensaje mío</h2>
+    <div class="media-hueco">Aquí irá mi vídeo (ejemplo)</div>
+    <!--
+    <video controls playsinline preload="metadata" src="assets/video.mp4"></video>
+    -->
+    <!--
+    <audio controls preload="metadata" src="assets/audio.mp3"></audio>
+    -->
+    <p class="nota">Ponte cascos. (Texto de ejemplo)</p>
+  </template>
+
+  <!-- PARADA 6 · 20 de diciembre · Vales
+       Cada vale necesita un data-vale distinto (una palabra sin espacios).
+       Al tocarlo, se marca como canjeado en su móvil. -->
+  <template id="parada-6">
+    <p class="ventana-fecha">20 de diciembre</p>
+    <h2>Vales para canjear</h2>
+    <p class="nota">Toca un vale para canjearlo y mándame una captura.</p>
+    <div class="vales">
+      <button type="button" class="vale" data-vale="cena">
+        <span class="vale-titulo">Una cena</span>
+        <span class="vale-texto">Donde tú elijas, invito yo.</span>
+        <span class="vale-estado"></span>
+      </button>
+      <button type="button" class="vale" data-vale="masaje">
+        <span class="vale-titulo">Un masaje</span>
+        <span class="vale-texto">Sin prisa y sin quejarme.</span>
+        <span class="vale-estado"></span>
+      </button>
+      <button type="button" class="vale" data-vale="peli">
+        <span class="vale-titulo">Tarde de peli</span>
+        <span class="vale-texto">Eliges tú, aunque sea la de siempre.</span>
+        <span class="vale-estado"></span>
+      </button>
+      <button type="button" class="vale" data-vale="deseo">
+        <span class="vale-titulo">Un deseo</span>
+        <span class="vale-texto">Lo que quieras (dentro de lo razonable).</span>
+        <span class="vale-estado"></span>
+      </button>
+    </div>
+  </template>
+
+  <!-- PARADA 7 · 24 de diciembre · Carta larga y pista del regalo -->
+  <template id="parada-7">
+    <p class="ventana-fecha">24 de diciembre</p>
+    <h2>Llegamos a casa</h2>
+    <div class="carta">
+      <p>Carli:</p>
+      <p>Aquí va la carta larga (texto de ejemplo). Puedes poner todos los párrafos que quieras: cada uno entre &lt;p&gt; y &lt;/p&gt;.</p>
+      <p>Segundo párrafo de ejemplo.</p>
+      <p class="firma">Feliz Navidad,<br>[tu nombre]</p>
+    </div>
+    <div class="pista">
+      <p class="pista-titulo">Tu pista</p>
+      <p>Busca donde guardamos… (pista de ejemplo)</p>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>

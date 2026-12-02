@@ -102,50 +102,80 @@
        Para añadir otra foto, copia un bloque <figure> entero. -->
   <template id="parada-2">
     <p class="ventana-fecha">4 de diciembre</p>
-    <h2>Nuestra historia</h2>
+    <h2>Demasiada historia no tenemos, pero a mi me gustan las fotos.</h2>
     <div class="galeria">
       <figure>
-        <img src="assets/fotos/foto-1.svg" alt="Nuestra primera foto juntos" loading="lazy">
-        <figcaption>Aquí empezó todo (texto de ejemplo)</figcaption>
+        <img src="assets/fotos/foto-1.jpg" alt="Nuestra primera foto juntos" loading="lazy">
+        <figcaption>La primera foto asi decente en un pedazo de dia.</figcaption>
       </figure>
       <figure>
-        <img src="assets/fotos/foto-2.svg" alt="Nuestro primer viaje" loading="lazy">
-        <figcaption>Nuestro primer viaje (texto de ejemplo)</figcaption>
+        <img src="assets/fotos/foto-2.jpg" alt="Nuestro primer viaje" loading="lazy">
+        <figcaption>Un poco de lo mismo pero en la playa.</figcaption>
       </figure>
       <figure>
-        <img src="assets/fotos/foto-3.svg" alt="Un día cualquiera que fue perfecto" loading="lazy">
-        <figcaption>Un día cualquiera que fue perfecto (texto de ejemplo)</figcaption>
+        <img src="assets/fotos/foto-3.jpg" alt="Un día cualquiera que fue perfecto" loading="lazy">
+        <figcaption>Se que esta a lo mejor no la recuerdas mucho, pero fue cuando por fin se hizo oficial aunque no estuviese muy currado ese plan.</figcaption>
       </figure>
+    </div>
+
+    <!-- RUEDA DE FOTOS: se gira arrastrando con el dedo o con las flechas.
+         Para añadir una foto, copia una línea <img> entera; la rueda se ajusta sola. -->
+    <p class="rueda-texto">Y estas están guapas</p>
+    <div class="rueda">
+      <div class="rueda-aro">
+        <img src="assets/fotos/foto-4.jpg" alt="Foto nuestra">
+        <img src="assets/fotos/foto-5.jpg" alt="Foto nuestra">
+        <img src="assets/fotos/foto-6.jpg" alt="Foto nuestra">
+        <img src="assets/fotos/foto-7.jpg" alt="Foto nuestra">
+        <img src="assets/fotos/foto-8.jpg" alt="Foto nuestra">
+        <img src="assets/fotos/foto-9.jpg" alt="Foto nuestra">
+        <img src="assets/fotos/foto-10.jpg" alt="Atardecer en la playa">
+      </div>
+    </div>
+    <div class="rueda-flechas">
+      <button type="button" class="rueda-anterior" aria-label="Foto anterior">‹</button>
+      <button type="button" class="rueda-siguiente" aria-label="Foto siguiente">›</button>
     </div>
   </template>
 
-  <!-- PARADA 3 · 8 de diciembre · Playlist
-       Copia un <li> entero para añadir canciones. En href pon el enlace
-       de Spotify / YouTube de la canción. -->
+  <!-- PARADA 3 · 8 de diciembre · Playlist (suena dentro de la página)
+       Por cada canción:
+         1) Escribe tu frase en <span class="frase">.
+         2) En Spotify (ordenador): clic derecho en la canción → Compartir →
+            Insertar canción → Copiar. Pega ese código <iframe ...></iframe>
+            en lugar del <div class="reproductor-hueco">.
+       El reproductor ya muestra el título y el artista, no hace falta escribirlos.
+       Para añadir una canción, copia un <li> entero (de <li> a </li>). -->
   <template id="parada-3">
     <p class="ventana-fecha">8 de diciembre</p>
-    <h2>Nuestra playlist</h2>
+    <h2>Aunque sean basicas me recuerdan a ti</h2>
     <ol class="playlist">
+      <!-- 1. YOKO -->
       <li>
-        <span class="cancion">Título de la canción</span>
-        <span class="artista">Artista</span>
-        <span class="frase">Una frase de por qué me recuerda a ti.</span>
-        <a href="#" target="_blank" rel="noopener">Escuchar</a>
+        <span class="frase">Esta mas que nada porque me enseñaste a alvarito.</span>
+        <iframe src="https://open.spotify.com/embed/track/5JHB8QusYhTWdRw2KJekj6" title="YOKO" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
       </li>
+      <!-- 2. Reina Pepiada -->
       <li>
-        <span class="cancion">Otra canción</span>
-        <span class="artista">Artista</span>
-        <span class="frase">La que sonaba aquella noche.</span>
-        <a href="#" target="_blank" rel="noopener">Escuchar</a>
+        <span class="frase">Y esta porque simplemente dice lo que siento.</span>
+        <iframe src="https://open.spotify.com/embed/track/3yJ8buQlPzQtHyCicOGDJ0" title="Reina Pepiada" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
       </li>
+      <!-- 3. i walk this earth all by myself -->
       <li>
-        <span class="cancion">Una más</span>
-        <span class="artista">Artista</span>
-        <span class="frase">La que cantas fatal y me encanta.</span>
-        <a href="#" target="_blank" rel="noopener">Escuchar</a>
+        <span class="frase">La primera cancion que te dije que me gustaba de primeras y que a ti tambien despues de decirme que mis gustos son terribles.</span>
+        <iframe src="https://open.spotify.com/embed/track/7D0IY61gt3NAYBBRbq0BID" title="i walk this earth all by myself" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </li>
+      <!-- 4. My Kind of Woman -->
+      <li>
+        <span class="frase">Solo piensa un poco en la cancion.</span>
+        <iframe src="https://open.spotify.com/embed/track/38tfi9dtBQQ5Wyt7EL0G3z" title="My Kind of Woman" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </li>
+      <!-- 5. True Love -->
+      <li>
+        <span class="frase">No se, pero por lo que sea me recuerda a ti todo de aqui.</span>
+        <iframe src="https://open.spotify.com/embed/track/2PZuFDO3jh5RHLX6CGEpsW" title="True Love" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
       </li>
     </ol>
-    <!-- Si prefieres la playlist entera, pega aquí el código "Insertar" de Spotify (un <iframe>). -->
   </template>
 
   <!-- PARADA 4 · 12 de diciembre · Carta pequeña de agradecimiento -->
@@ -154,8 +184,12 @@
     <h2>Gracias</h2>
     <div class="carta">
       <p>Carli:</p>
-      <p>Gracias por… (texto de ejemplo: escribe aquí tres o cuatro cosas concretas que le agradeces).</p>
-      <p class="firma">Te quiero,<br>[tu nombre]</p>
+      <p>Gracias por estar ahi para mi. Se q aveces no es facil aguantarme o sacarme tema de conversacion, que aveces no tenemos planes buenos o que puedo parecer muy depresivo y todo eso. Pero que aunque hayan cosas asi que se hagan pesadas y que tu te sigas ahi a pesar de eso dice mucho de la pedazo de persona que eres. </p>
+      <p>Por eso mismo y mucho mas es que te quiero tanto y eres tan importante para mi.
+      </p>
+      <p>Por mi parte quiero que sepas que yo siempre estaré ahí para ti para cualquier cosa. Si tienes un mierda de dia yo voy a estar, si simplemente no te sientes bien contigo misma o con lo que sea, seguiré estando, y hasta cuando te canses de mi sefuiré estando. No te voy a dejar ir tan facil de mi vida, aunque nos peleemos algun dia por cualquier tonteria, porque has sido lo mas importante y bonito que me ha pasado este año y puede que en toda mi vida. </p>
+      <p>También gracias por darme parte de tu mundo y por dejarme ser parte de el.</p>
+      <p class="firma">Te quiero,<br>Marcos</p>
     </div>
   </template>
 

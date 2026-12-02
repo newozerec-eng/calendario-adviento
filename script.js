@@ -200,6 +200,7 @@ function abrirParada(i, boton) {
   contenido.innerHTML = "";
   contenido.appendChild(plantilla.content.cloneNode(true));
   prepararVales();
+  prepararRuedas();
 
   ventana.showModal();
   contenido.scrollTop = 0;
@@ -278,6 +279,141 @@ function prepararVales() {
       guardarLista("adviento-vales", lista);
       pintarVale(vale, lista.includes(id));
     });
+  });
+}
+
+
+/* ---------------------------------------------------------
+   7b. RUEDA DE FOTOS (parada 2)
+   Las fotos se colocan en círculo, como un tiovivo.
+   Se gira arrastrando con el dedo o con las flechas, y al soltar
+   siempre se queda una foto justo delante.
+   --------------------------------------------------------- */
+
+function prepararRuedas() {
+  contenido.querySelectorAll(".rueda").forEach(function (rueda) {
+    const aro = rueda.querySelector(".rueda-aro");
+    const fotos = aro.querySelectorAll("img");
+    const cantidad = fotos.length;
+    const paso = 360 / cantidad;   // grados entre una foto y la siguiente
+
+    // Tamaños, leídos de style.css (--ancho-foto y --alto-foto)
+    const anchoFoto = parseFloat(getComputedStyle(rueda).getPropertyValue("--ancho-foto"));
+    const altoFoto = parseFloat(getComputedStyle(rueda).getPropertyValue("--alto-foto"));
+
+    const ESCALA_DELANTE = 1.4;   // la foto de delante, ampliada
+    const ESCALA_LADO = 0.7;      // las de los lados, más pequeñas
+
+    // Las fotos van en un círculo visto desde arriba. Este radio hace que
+    // las de los lados asomen por detrás de la de delante sin salirse.
+    const separacion = anchoFoto * 0.62;
+    const radio = separacion / Math.sin(Math.min(paso, 90) * Math.PI / 180);
+
+    // Da a cada foto su forma real (vertical, horizontal...) sin recortarla:
+    // la hace lo más grande posible sin pasar de --ancho-foto ni de --alto-foto.
+    function ajustarTamano(foto) {
+      // Grosor del marco blanco (se suma por fuera para no tapar la foto)
+      const estilo = getComputedStyle(foto);
+      const marcoAncho = parseFloat(estilo.borderLeftWidth) + parseFloat(estilo.borderRightWidth);
+      const marcoAlto = parseFloat(estilo.borderTopWidth) + parseFloat(estilo.borderBottomWidth);
+
+      const proporcion = foto.naturalWidth / foto.naturalHeight;
+      let anchoImagen = anchoFoto - marcoAncho;
+      let altoImagen = anchoImagen / proporcion;
+      if (altoImagen > altoFoto - marcoAlto) {
+        altoImagen = altoFoto - marcoAlto;
+        anchoImagen = altoImagen * proporcion;
+      }
+      const ancho = anchoImagen + marcoAncho;
+      const alto = altoImagen + marcoAlto;
+      foto.style.width = ancho + "px";
+      foto.style.height = alto + "px";
+      foto.style.marginLeft = -ancho / 2 + "px";   // para que quede centrada
+      foto.style.marginTop = -alto / 2 + "px";
+    }
+    fotos.forEach(function (foto) {
+      if (foto.complete && foto.naturalWidth) ajustarTamano(foto);
+      else foto.addEventListener("load", function () { ajustarTamano(foto); });
+    });
+
+    let angulo = 0;   // cuánto está girada la rueda ahora
+
+    // Coloca cada foto según el giro actual. Las fotos NUNCA se giran ni se
+    // deforman: siempre miran de frente, solo se mueven y cambian de tamaño.
+    function pintar(conAnimacion) {
+      aro.classList.toggle("arrastrando", !conAnimacion);
+      const delante = ((Math.round(-angulo / paso) % cantidad) + cantidad) % cantidad;
+
+      fotos.forEach(function (foto, i) {
+        const enRadianes = (i * paso + angulo) * Math.PI / 180;
+        const x = Math.sin(enRadianes) * radio;      // posición izquierda/derecha
+        const cercania = Math.cos(enRadianes);       // 1 = delante, -1 = detrás
+        const esDelante = i === delante;
+
+        const escala = esDelante ? ESCALA_DELANTE : ESCALA_LADO;
+        foto.style.transform = "translateX(" + x + "px) scale(" + escala + ")";
+        foto.style.zIndex = Math.round(cercania * 100) + 100;   // las de delante tapan a las de detrás
+        foto.style.opacity = esDelante ? 1 : (cercania > 0.2 ? 0.6 : 0);  // las de detrás no se ven
+        foto.style.pointerEvents = cercania > 0.2 ? "auto" : "none";
+        foto.classList.toggle("delante", esDelante);
+      });
+    }
+
+    // Lleva la foto número i al frente por el camino más corto
+    function traerAlFrente(i) {
+      let diferencia = (-i * paso - angulo) % 360;
+      if (diferencia > 180) diferencia -= 360;
+      if (diferencia < -180) diferencia += 360;
+      angulo += diferencia;
+      pintar(true);
+    }
+
+    // --- Arrastrar con el dedo o el ratón ---
+    let inicioX = null;
+    let anguloAlEmpezar = 0;
+    let fotoTocada = null;
+
+    rueda.addEventListener("pointerdown", function (evento) {
+      inicioX = evento.clientX;
+      anguloAlEmpezar = angulo;
+      fotoTocada = evento.target.closest("img");
+      rueda.setPointerCapture(evento.pointerId);
+    });
+
+    rueda.addEventListener("pointermove", function (evento) {
+      if (inicioX === null) return;
+      angulo = anguloAlEmpezar + (evento.clientX - inicioX) * 0.5;  // 0.5 = sensibilidad
+      pintar(false);
+    });
+
+    function soltar(evento) {
+      if (inicioX === null) return;
+      const movido = Math.abs(evento.clientX - inicioX);
+      inicioX = null;
+      if (movido < 6 && fotoTocada) {
+        // Ha sido un toque, no un arrastre: trae esa foto al frente
+        traerAlFrente(Array.from(fotos).indexOf(fotoTocada));
+      } else {
+        // Encaja en la foto más cercana para que quede una delante
+        angulo = Math.round(angulo / paso) * paso;
+        pintar(true);
+      }
+    }
+    rueda.addEventListener("pointerup", soltar);
+    rueda.addEventListener("pointercancel", soltar);
+
+    // --- Flechas ---
+    const flechas = rueda.nextElementSibling;
+    flechas.querySelector(".rueda-anterior").addEventListener("click", function () {
+      angulo = Math.round(angulo / paso) * paso + paso;
+      pintar(true);
+    });
+    flechas.querySelector(".rueda-siguiente").addEventListener("click", function () {
+      angulo = Math.round(angulo / paso) * paso - paso;
+      pintar(true);
+    });
+
+    pintar(false);
   });
 }
 

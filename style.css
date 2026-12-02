@@ -389,11 +389,14 @@ h1 {
   transform: rotate(-1.5deg);
 }
 .galeria figure:nth-child(even) { transform: rotate(1.5deg); }
-.galeria img {
+/* Fotos y vídeos de la galería: mismo marco */
+.galeria img,
+.galeria video {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  background: #0d1530;
 }
 .galeria figcaption {
   padding-top: 8px;
@@ -427,6 +430,27 @@ h1 {
 .artista { font-size: .85rem; color: #6a6980; }
 .frase { font-family: var(--fuente-carta); font-size: 1.3rem; color: #2c2f55; }
 .playlist a { align-self: flex-start; font-size: .85rem; font-weight: 600; color: var(--oro-oscuro); }
+
+/* Reproductor de Spotify pegado dentro de cada canción.
+   La altura la fija esto (152px = reproductor compacto), da igual lo que diga el código de Spotify. */
+.playlist iframe {
+  display: block;
+  width: 100%;
+  height: 152px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 12px;
+}
+/* Recuadro de ejemplo hasta que pegues el reproductor */
+.reproductor-hueco {
+  margin-top: 8px;
+  padding: 22px 12px;
+  border: 2px dashed var(--oro);
+  border-radius: 12px;
+  font-size: .85rem;
+  text-align: center;
+  color: var(--oro-oscuro);
+}
 
 /* Vídeo / audio */
 .ventana video { display: block; width: 100%; border-radius: 12px; background: #000; }
@@ -509,4 +533,63 @@ h1 {
 @media (min-width: 700px) {
   .cabecera { padding-top: 80px; }
   .parada-etiqueta { max-width: 180px; }
+}
+
+/* ---------- RUEDA DE FOTOS (parada 2) ---------- */
+.rueda-texto {
+  margin: 8px 0 0;
+  text-align: center;
+  font-family: var(--fuente-carta);
+  font-size: 1.6rem;
+  color: #2c2f55;
+}
+.rueda {
+  --ancho-foto: 150px;            /* ancho máximo de cada foto de la rueda */
+  --alto-foto: 170px;             /* alto máximo de cada foto de la rueda */
+  height: 270px;                  /* sitio para la foto de delante ampliada */
+  overflow: hidden;
+  touch-action: pan-y;            /* deja hacer scroll vertical, el giro es horizontal */
+  cursor: grab;
+  user-select: none;
+}
+.rueda:active { cursor: grabbing; }
+.rueda-aro {
+  position: relative;
+  width: var(--ancho-foto);
+  height: 100%;
+  margin: 0 auto;
+}
+.rueda-aro img {
+  position: absolute;
+  top: 50%;                       /* centrada; el tamaño exacto lo pone script.js */
+  left: 50%;
+  box-sizing: border-box;
+  width: var(--ancho-foto);       /* tamaño provisional mientras carga */
+  height: var(--alto-foto);
+  margin: calc(var(--alto-foto) / -2) 0 0 calc(var(--ancho-foto) / -2);
+  object-fit: contain;            /* nunca recorta la foto */
+  border: 4px solid #fff;
+  border-bottom-width: 12px;      /* marco tipo polaroid */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+  transition: transform .45s ease-out, opacity .3s;
+  -webkit-user-drag: none;
+}
+.rueda-aro.arrastrando img { transition: none; }   /* mientras se arrastra, sigue al dedo */
+.rueda-aro img.delante { box-shadow: 0 10px 24px rgba(0, 0, 0, .3); }
+.rueda-flechas {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 6px;
+}
+.rueda-flechas button {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--azul-tinta);
+  color: var(--oro-claro);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
 }

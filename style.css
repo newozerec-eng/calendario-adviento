@@ -574,7 +574,7 @@ h1 {
   transition: transform .45s ease-out, opacity .3s;
   -webkit-user-drag: none;
 }
-.rueda-aro.arrastrando img { transition: none; }   /* mientras se arrastra, sigue al dedo */
+.rueda-aro.arrastrando > * { transition: none; }   /* mientras se arrastra, sigue al dedo */
 .rueda-aro img.delante { box-shadow: 0 10px 24px rgba(0, 0, 0, .3); }
 .rueda-flechas {
   display: flex;
@@ -592,4 +592,108 @@ h1 {
   font-size: 1.6rem;
   line-height: 1;
   cursor: pointer;
+}
+
+/* ---------- RUEDA DE CANCIONES (parada 3) ----------
+   Noche de Navidad con nieve, tarjetas medio transparentes
+   y la frase de cada canción flotando encima. */
+.noche-musical {
+  position: relative;
+  margin: 6px -22px -28px;        /* ocupa todo el ancho de la ventana */
+  padding: 18px 0 22px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(246, 226, 176, .18), transparent 60%),
+    linear-gradient(180deg, #070d24 0%, #0e1d44 55%, #1c3366 100%);
+}
+/* Nieve: dos capas de copos que caen a distinta velocidad */
+.noche-musical::before,
+.noche-musical::after {
+  content: "";
+  position: absolute;
+  inset: -200px 0 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 90px 120px, rgba(255, 255, 255, .8), transparent),
+    radial-gradient(1.5px 1.5px at 160px 60px, #fff, transparent),
+    radial-gradient(2.5px 2.5px at 230px 170px, rgba(255, 255, 255, .9), transparent),
+    radial-gradient(1.5px 1.5px at 60px 180px, rgba(255, 255, 255, .7), transparent);
+  background-size: 260px 200px;
+  animation: nieve-cae 9s linear infinite;
+  opacity: .8;
+}
+.noche-musical::after {
+  background-size: 180px 160px;
+  animation-duration: 14s;
+  opacity: .45;
+  filter: blur(1px);
+}
+@keyframes nieve-cae {
+  to { transform: translateY(200px); }
+}
+
+/* La frase que flota encima de la tarjeta */
+.rueda-frase {
+  position: relative;
+  z-index: 1;
+  min-height: 4.6em;
+  margin: 0 22px 4px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--fuente-carta);
+  font-size: 1.35rem;
+  line-height: 1.15;
+  color: var(--oro-claro);
+  text-shadow: 0 0 12px rgba(246, 226, 176, .45);
+  transition: opacity .3s, transform .3s;
+}
+.rueda-frase.oculta { opacity: 0; transform: translateY(6px); }
+
+.rueda-canciones {
+  --ancho-foto: 250px;            /* ancho de cada tarjeta */
+  --alto-foto: 172px;             /* alto de cada tarjeta (reproductor + margen) */
+  --escala-delante: 1;
+  --escala-lado: .78;
+  position: relative;
+  z-index: 1;
+  height: 190px;
+}
+.tarjeta-cancion {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  box-sizing: border-box;
+  width: var(--ancho-foto);
+  height: var(--alto-foto);
+  margin: calc(var(--alto-foto) / -2) 0 0 calc(var(--ancho-foto) / -2);
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  transition: transform .45s ease-out, opacity .3s, filter .3s;
+}
+.tarjeta-cancion .frase { display: none; }   /* se muestra arriba, flotando */
+.tarjeta-cancion iframe {
+  display: block;
+  width: 100%;
+  height: 152px;
+  border: 0;
+  border-radius: 12px;
+}
+/* Las de los lados, difuminadas; y su reproductor no se puede tocar
+   (al tocarlas, giran al frente) */
+.tarjeta-cancion:not(.delante) { filter: blur(2px); }
+.tarjeta-cancion:not(.delante) iframe { pointer-events: none; }
+
+.noche-musical .rueda-flechas { position: relative; z-index: 1; margin: 10px 0 0; }
+.noche-musical .rueda-flechas button {
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .25);
+  color: var(--oro-claro);
 }

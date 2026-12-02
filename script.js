@@ -201,6 +201,7 @@ function abrirParada(i, boton) {
   contenido.appendChild(plantilla.content.cloneNode(true));
   prepararVales();
   prepararRuedas();
+  prepararSpotify();
 
   ventana.showModal();
   contenido.scrollTop = 0;
@@ -284,8 +285,8 @@ function prepararVales() {
 
 
 /* ---------------------------------------------------------
-   7b. RUEDA DE FOTOS (parada 2)
-   Las fotos se colocan en círculo, como un tiovivo.
+   7b. RUEDAS (fotos de la parada 2 y canciones de la parada 3)
+   Las fotos (o tarjetas) se colocan en círculo, como un tiovivo.
    Se gira arrastrando con el dedo o con las flechas, y al soltar
    siempre se queda una foto justo delante.
    --------------------------------------------------------- */
@@ -293,16 +294,20 @@ function prepararVales() {
 function prepararRuedas() {
   contenido.querySelectorAll(".rueda").forEach(function (rueda) {
     const aro = rueda.querySelector(".rueda-aro");
-    const fotos = aro.querySelectorAll("img");
+    const fotos = Array.from(aro.children);   // cada foto o tarjeta de canción
     const cantidad = fotos.length;
     const paso = 360 / cantidad;   // grados entre una foto y la siguiente
 
-    // Tamaños, leídos de style.css (--ancho-foto y --alto-foto)
-    const anchoFoto = parseFloat(getComputedStyle(rueda).getPropertyValue("--ancho-foto"));
-    const altoFoto = parseFloat(getComputedStyle(rueda).getPropertyValue("--alto-foto"));
+    // Tamaños, leídos de style.css (--ancho-foto, --alto-foto, --escala-delante, --escala-lado)
+    const estiloRueda = getComputedStyle(rueda);
+    const anchoFoto = parseFloat(estiloRueda.getPropertyValue("--ancho-foto"));
+    const altoFoto = parseFloat(estiloRueda.getPropertyValue("--alto-foto"));
+    const ESCALA_DELANTE = parseFloat(estiloRueda.getPropertyValue("--escala-delante")) || 1.4;
+    const ESCALA_LADO = parseFloat(estiloRueda.getPropertyValue("--escala-lado")) || 0.7;
 
-    const ESCALA_DELANTE = 1.4;   // la foto de delante, ampliada
-    const ESCALA_LADO = 0.7;      // las de los lados, más pequeñas
+    // Texto que flota encima y cambia con la tarjeta de delante (solo en la de canciones)
+    const textoFlotante = rueda.parentElement.querySelector(".rueda-frase");
+    let ultimaDelante = -1;
 
     // Las fotos van en un círculo visto desde arriba. Este radio hace que
     // las de los lados asomen por detrás de la de delante sin salirse.
@@ -332,6 +337,7 @@ function prepararRuedas() {
       foto.style.marginTop = -alto / 2 + "px";
     }
     fotos.forEach(function (foto) {
+      if (foto.tagName !== "IMG") return;   // las tarjetas de canción ya tienen su tamaño
       if (foto.complete && foto.naturalWidth) ajustarTamano(foto);
       else foto.addEventListener("load", function () { ajustarTamano(foto); });
     });
@@ -357,6 +363,23 @@ function prepararRuedas() {
         foto.style.pointerEvents = cercania > 0.2 ? "auto" : "none";
         foto.classList.toggle("delante", esDelante);
       });
+
+      // Cambia el texto flotante: se desvanece, cambia y vuelve a aparecer
+      if (textoFlotante && delante !== ultimaDelante) {
+        const frase = fotos[delante].querySelector(".frase");
+        const nuevo = frase ? frase.textContent : "";
+        if (ultimaDelante === -1) {
+          textoFlotante.textContent = nuevo;   // la primera vez, sin animación
+        } else {
+          textoFlotante.classList.add("oculta");
+          clearTimeout(textoFlotante.temporizador);
+          textoFlotante.temporizador = setTimeout(function () {
+            textoFlotante.textContent = nuevo;
+            textoFlotante.classList.remove("oculta");
+          }, 300);
+        }
+        ultimaDelante = delante;
+      }
     }
 
     // Lleva la foto número i al frente por el camino más corto
@@ -376,7 +399,7 @@ function prepararRuedas() {
     rueda.addEventListener("pointerdown", function (evento) {
       inicioX = evento.clientX;
       anguloAlEmpezar = angulo;
-      fotoTocada = evento.target.closest("img");
+      fotoTocada = evento.target.closest(".rueda-aro > *");
       rueda.setPointerCapture(evento.pointerId);
     });
 
@@ -392,7 +415,7 @@ function prepararRuedas() {
       inicioX = null;
       if (movido < 6 && fotoTocada) {
         // Ha sido un toque, no un arrastre: trae esa foto al frente
-        traerAlFrente(Array.from(fotos).indexOf(fotoTocada));
+        traerAlFrente(fotos.indexOf(fotoTocada));
       } else {
         // Encaja en la foto más cercana para que quede una delante
         angulo = Math.round(angulo / paso) * paso;
@@ -414,6 +437,62 @@ function prepararRuedas() {
     });
 
     pintar(false);
+  });
+}
+
+
+/* ---------------------------------------------------------
+   7c. SOLO UNA CANCIÓN A LA VEZ (parada 3)
+   Usa la herramienta oficial de Spotify para reproductores incrustados.
+   Cuando empieza a sonar una canción, se pausan las demás.
+   Si no carga (sin internet, bloqueada...), los reproductores
+   funcionan igual, solo que sin pararse solos.
+   --------------------------------------------------------- */
+
+let spotifyAPI = null;
+
+// Spotify llama a esta función cuando su herramienta está lista
+window.onSpotifyIframeApiReady = function (api) {
+  spotifyAPI = api;
+  if (ventana.open) prepararSpotify();   // por si la parada ya estaba abierta
+};
+
+// Carga la herramienta de Spotify
+const scriptSpotify = document.createElement("script");
+scriptSpotify.src = "https://open.spotify.com/embed/iframe-api/v1";
+scriptSpotify.async = true;
+document.head.appendChild(scriptSpotify);
+
+function prepararSpotify() {
+  if (!spotifyAPI) return;
+  const reproductores = [];
+
+  contenido.querySelectorAll('.tarjeta-cancion iframe[src*="open.spotify.com/embed"]').forEach(function (iframe) {
+    // Saca del enlace el tipo y el código de la canción (por ejemplo track/5JHB8Qus...)
+    const partes = iframe.src.match(/embed\/(track|episode|album|playlist)\/([A-Za-z0-9]+)/);
+    if (!partes) return;
+
+    // Cambia el reproductor normal por uno que se puede controlar
+    const hueco = document.createElement("div");
+    iframe.replaceWith(hueco);
+    const opciones = { uri: "spotify:" + partes[1] + ":" + partes[2], width: "100%", height: 152 };
+
+    spotifyAPI.createController(hueco, opciones, function (reproductor) {
+      reproductor.sonando = false;
+      reproductores.push(reproductor);
+
+      reproductor.addListener("playback_update", function (evento) {
+        reproductor.sonando = !evento.data.isPaused;
+        if (!reproductor.sonando) return;
+        // Esta ha empezado a sonar: pausa las que estuvieran sonando
+        reproductores.forEach(function (otro) {
+          if (otro !== reproductor && otro.sonando) {
+            otro.pause();
+            otro.sonando = false;
+          }
+        });
+      });
+    });
   });
 }
 

@@ -139,43 +139,55 @@
   </template>
 
   <!-- PARADA 3 · 8 de diciembre · Playlist (suena dentro de la página)
+       Las canciones van en una rueda que se gira; tu frase de cada una
+       flota encima y cambia según la canción que esté delante.
        Por cada canción:
          1) Escribe tu frase en <span class="frase">.
          2) En Spotify (ordenador): clic derecho en la canción → Compartir →
             Insertar canción → Copiar. Pega ese código <iframe ...></iframe>
             en lugar del <div class="reproductor-hueco">.
        El reproductor ya muestra el título y el artista, no hace falta escribirlos.
-       Para añadir una canción, copia un <li> entero (de <li> a </li>). -->
+       Para añadir una canción, copia un <div class="tarjeta-cancion"> entero
+       (de <div class="tarjeta-cancion"> a su </div>). -->
   <template id="parada-3">
     <p class="ventana-fecha">8 de diciembre</p>
     <h2>Aunque sean basicas me recuerdan a ti</h2>
-    <ol class="playlist">
-      <!-- 1. YOKO -->
-      <li>
-        <span class="frase">Esta mas que nada porque me enseñaste a alvarito.</span>
-        <iframe src="https://open.spotify.com/embed/track/5JHB8QusYhTWdRw2KJekj6" title="YOKO" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-      </li>
-      <!-- 2. Reina Pepiada -->
-      <li>
-        <span class="frase">Y esta porque simplemente dice lo que siento.</span>
-        <iframe src="https://open.spotify.com/embed/track/3yJ8buQlPzQtHyCicOGDJ0" title="Reina Pepiada" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-      </li>
-      <!-- 3. i walk this earth all by myself -->
-      <li>
-        <span class="frase">La primera cancion que te dije que me gustaba de primeras y que a ti tambien despues de decirme que mis gustos son terribles.</span>
-        <iframe src="https://open.spotify.com/embed/track/7D0IY61gt3NAYBBRbq0BID" title="i walk this earth all by myself" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-      </li>
-      <!-- 4. My Kind of Woman -->
-      <li>
-        <span class="frase">Solo piensa un poco en la cancion.</span>
-        <iframe src="https://open.spotify.com/embed/track/38tfi9dtBQQ5Wyt7EL0G3z" title="My Kind of Woman" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-      </li>
-      <!-- 5. True Love -->
-      <li>
-        <span class="frase">No se, pero por lo que sea me recuerda a ti todo de aqui.</span>
-        <iframe src="https://open.spotify.com/embed/track/2PZuFDO3jh5RHLX6CGEpsW" title="True Love" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-      </li>
-    </ol>
+    <div class="noche-musical">
+      <p class="rueda-frase" aria-live="polite"></p>
+      <div class="rueda rueda-canciones">
+        <div class="rueda-aro">
+          <!-- 1. YOKO -->
+          <div class="tarjeta-cancion">
+            <span class="frase">Esta mas que nada porque me enseñaste a alvarito.</span>
+            <iframe src="https://open.spotify.com/embed/track/5JHB8QusYhTWdRw2KJekj6" title="YOKO" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+          </div>
+          <!-- 2. Reina Pepiada -->
+          <div class="tarjeta-cancion">
+            <span class="frase">Y esta porque simplemente dice lo que siento.</span>
+            <iframe src="https://open.spotify.com/embed/track/3yJ8buQlPzQtHyCicOGDJ0" title="Reina Pepiada" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+          </div>
+          <!-- 3. i walk this earth all by myself -->
+          <div class="tarjeta-cancion">
+            <span class="frase">La primera cancion que te dije que me gustaba de primeras y que a ti tambien despues de decirme que mis gustos son terribles.</span>
+            <iframe src="https://open.spotify.com/embed/track/7D0IY61gt3NAYBBRbq0BID" title="i walk this earth all by myself" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+          </div>
+          <!-- 4. My Kind of Woman -->
+          <div class="tarjeta-cancion">
+            <span class="frase">Solo piensa un poco en la cancion.</span>
+            <iframe src="https://open.spotify.com/embed/track/38tfi9dtBQQ5Wyt7EL0G3z" title="My Kind of Woman" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+          </div>
+          <!-- 5. True Love -->
+          <div class="tarjeta-cancion">
+            <span class="frase">No se, pero por lo que sea me recuerda a ti todo de aqui.</span>
+            <iframe src="https://open.spotify.com/embed/track/2PZuFDO3jh5RHLX6CGEpsW" title="True Love" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+      <div class="rueda-flechas">
+        <button type="button" class="rueda-anterior" aria-label="Canción anterior">‹</button>
+        <button type="button" class="rueda-siguiente" aria-label="Canción siguiente">›</button>
+      </div>
+    </div>
   </template>
 
   <!-- PARADA 4 · 12 de diciembre · Carta pequeña de agradecimiento -->

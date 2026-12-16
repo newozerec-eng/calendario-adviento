@@ -204,21 +204,94 @@
     </div>
   </template>
 
-  <!-- PARADA 5 · 16 de diciembre · Vídeo o audio
-       1) Pon el archivo en assets/ (por ejemplo assets/video.mp4).
-       2) Borra el div "media-hueco" y quita las marcas de comentario
-          (los símbolos de apertura y cierre) del vídeo o del audio que uses. -->
+  <!-- PARADA 5 · 16 de diciembre · Sobres "Ábrelo cuando…"
+       Cada sobre es un bloque <details class="sobre"> ... </details>.
+       - Lo que pone en el sobre va en <span class="sobre-cuando">.
+       - Lo de dentro son párrafos <p> normales; el último con class="firma".
+       - El data-nombre es el nombre del archivo al guardarlo (una palabra, sin tildes).
+       Para añadir un sobre, copia un bloque entero y cámbialo. Para quitarlo, bórralo.
+       El botón "Guardar en el móvil" crea una imagen con el texto: no hay que hacer nada más. -->
   <template id="parada-5">
     <p class="ventana-fecha">16 de diciembre</p>
-    <h2>Un mensaje mío</h2>
-    <div class="media-hueco">Aquí irá mi vídeo (ejemplo)</div>
-    <!--
-    <video controls playsinline preload="metadata" src="assets/video.mp4"></video>
-    -->
-    <!--
-    <audio controls preload="metadata" src="assets/audio.mp3"></audio>
-    -->
-    <p class="nota">Ponte cascos. (Texto de ejemplo)</p>
+    <h2>Ábrelo cuando…</h2>
+    <p class="nota">No los abras todos hoy: abre cada uno cuando toque. Puedes guardarlos en el móvil para tenerlos siempre.</p>
+
+    <div class="sobres">
+      <!-- ==================== SOBRE 1 · ESTÉS TRISTE ==================== -->
+      <details class="sobre" name="sobres" data-nombre="triste">
+        <summary><span class="sobre-etiqueta">Ábrelo cuando…</span><span class="sobre-cuando">estés triste</span></summary>
+        <div class="sobre-carta">
+          <p>Si estás leyendo esto es que hoy no es un buen día, y no pasa nada. No tienes que hacerte la fuerte ni fingir que estás bien.</p>
+          <p>Escríbeme lo q sea y voy, y si por lo que sea no puedo ir, siempre podré habrar y acompañarte aun que no sea en la misma habitación.
+            <br>
+            Si no te apetece hablar, también vale, me quedo contigo en silencio el rato que haga falta y con tu espacio hasta q t relajes.</p>
+          <p>Esto se pasa, te lo prometo. Y mientras tanto, no estás sola.</p>
+          <p class="firma">Te quiero, avisame cuando te recuperes un poco xfa, <br>Marcos</p>
+          <button type="button" class="sobre-guardar">Guardar en el móvil</button>
+        </div>
+      </details>
+
+      <!-- ==================== SOBRE 2 · NO PUEDAS DORMIR ==================== -->
+      <details class="sobre" name="sobres" data-nombre="no-puedas-dormir">
+        <summary><span class="sobre-etiqueta">Ábrelo cuando…</span><span class="sobre-cuando">no puedas dormir</span></summary>
+        <div class="sobre-carta">
+          <p>Ven que te cuento algo.</p>
+          <p>Cierra los ojos e imagina que estoy a tu lado, abrazándote, y que no tienes que pensar en nada más. Respira, chillea. Todo lo demás ya lo pensarás mañana.</p>
+          <p>Y si aun así no puedes, escríbeme. Si estoy despierto, te contesto, que seguramente lo esté porque te suelo esperar, pero si no, lo primero que pensaré al despertar será en ti, por si te sirve de algo.</p>
+          <p class="firma">Va amor bonanittt, desacansa xfa,<br>te quiero</p>
+          <button type="button" class="sobre-guardar">Guardar en el móvil</button>
+        </div>
+      </details>
+
+      <!-- ==================== SOBRE 3 · ESTEMOS ENFADADOS ==================== -->
+      <details class="sobre" name="sobres" data-nombre="enfadados">
+        <summary><span class="sobre-etiqueta">Ábrelo cuando…</span><span class="sobre-cuando">estemos enfadados</span></summary>
+        <div class="sobre-carta">
+          <p>Vale, puede que ahora mismo te caiga fatal. Seguramente haya dicho algo sin pensar o sin saber lo que decia. pero bueno esto no es para poner excusas.</p>
+          <p>Mas que nada que sepas que, aunque estemos enfadados, te sigo queriendo exactamente igual o más. Ninguna pelea es más importante que tú.</p>
+          <p>Así que, cuando se nos pase un poco, hablamos. Que de hecho ya me avisarás tu de si estas mas tranquila. Y si la culpa es mía, que seguramente si, guarda esto como prueba de que al menos intento arreglarlo..</p>
+          <p class="firma">Te quiero (aunque tu ahora me odies),<br>y ninguna pelea va a cambiar eso.</p>
+          <button type="button" class="sobre-guardar">Guardar en el móvil</button>
+        </div>
+      </details>
+
+      <!-- ==================== SOBRE 4 · NECESITES REÍRTE ==================== -->
+      <details class="sobre" name="sobres" data-nombre="reirte">
+        <summary><span class="sobre-etiqueta">Ábrelo cuando…</span><span class="sobre-cuando">necesites reírte</span></summary>
+        <div class="sobre-carta">
+          <p>Esto es una emergencia de risa, así que vamos allá.</p>
+          <p>Piensa en la cosa más tonta que hemos hecho juntos. Esa. Ya sabes cuál. ¿A que ya te estás riendo?</p>
+          <p>Y si no ha funcionado, llámame y te pongo la voz más ridícula que sé hacer. No me hago responsable.</p>
+          <p class="firma">Tu payaso particular,<br>Marcos</p>
+          <button type="button" class="sobre-guardar">Guardar en el móvil</button>
+        </div>
+      </details>
+
+      <!-- ==================== SOBRE 5 · DUDES DE TI MISMA ==================== -->
+      <details class="sobre" name="sobres" data-nombre="dudes-de-ti">
+        <summary><span class="sobre-etiqueta">Ábrelo cuando…</span><span class="sobre-cuando">dudes de ti misma</span></summary>
+        <div class="sobre-carta">
+          <p>Si estás leyendo esto es que hoy te estás tratando peor de lo que te mereces.</p>
+          <p>Así que te lo digo yo: eres lista, tienes aura y un cuerpazo, eres graciosa y haces que la gente que tienes alrededor esté mejor aunque tu pienses que no o a veces se cabreen un poco. A mí me arreglas cada día en el momento en el que me hablas.</p>
+          <p>Ojalá pudieras verte como te veo yo.</p>
+          <p class="firma">Te quiero, mejorate que sabes q eres mejor de lo que crees.</p>
+          <button type="button" class="sobre-guardar">Guardar en el móvil</button>
+        </div>
+      </details>
+
+      <!-- ==================== SOBRE 6 · ESTÉS HOT ====================
+           La foto: guárdala como assets/sobres/hot.jpg
+           (o cambia el src="..." por el nombre que tenga).
+           Mientras no exista, sale un recuadro que dice "Aquí irá la foto". -->
+      <details class="sobre" name="sobres" data-nombre="hot">
+        <summary><span class="sobre-etiqueta">Ábrelo cuando…</span><span class="sobre-cuando">estés hot🥵</span></summary>
+        <div class="sobre-carta">
+          <img class="sobre-foto" src="assets/sobres/hot.jpg" alt="">
+          <p>¿Dónde vas? Mejor pídelo directamente, nena.</p>
+          <button type="button" class="sobre-guardar">Guardar en el móvil</button>
+        </div>
+      </details>
+    </div>
   </template>
 
   <!-- PARADA 6 · 20 de diciembre · Vales

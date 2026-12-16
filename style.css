@@ -465,6 +465,113 @@ h1 {
   text-align: center;
 }
 
+/* Sobres "Ábrelo cuando…" (parada 5) */
+.sobres { display: grid; gap: 14px; margin-top: 16px; }
+.sobre summary {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  height: 140px;
+  padding: 86px 14px 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f1e3c4;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .14);
+  list-style: none;
+  cursor: pointer;
+  text-align: center;
+  color: var(--azul-tinta);
+}
+.sobre summary::-webkit-details-marker { display: none; }
+/* La solapa del sobre (un triángulo) */
+.sobre summary::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 62px;
+  background: #e5d1a6;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transition: opacity .3s;
+}
+/* El sello de cera con un corazón */
+.sobre summary::after {
+  content: "♥";
+  position: absolute;
+  left: 50%;
+  top: 62px;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #9e2f3c;
+  color: var(--oro-claro);
+  font-size: .9rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .25);
+  transition: transform .3s, opacity .3s;
+}
+.sobre-etiqueta { position: relative; font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--oro-oscuro); }
+.sobre-cuando { position: relative; font-family: var(--fuente-carta); font-size: 1.6rem; line-height: 1; }
+/* Sobre abierto: se rompe el sello y se aclara la solapa */
+.sobre[open] summary::after { transform: scale(0); opacity: 0; }
+.sobre[open] summary::before { opacity: .35; }
+
+/* La carta que sale del sobre */
+.sobre-carta {
+  margin: -10px 10px 0;
+  padding: 22px 18px 16px;
+  border-radius: 0 0 10px 10px;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .12);
+  font-family: var(--fuente-carta);
+  font-size: 1.4rem;
+  line-height: 1.35;
+  color: #2c2f55;
+  animation: sacar-carta .45s ease-out;
+}
+.sobre-carta p { margin: 0 0 .7em; }
+/* Foto dentro de un sobre (tipo polaroid) */
+.sobre-foto {
+  display: block;
+  width: 100%;
+  margin: 0 0 14px;
+  border: 6px solid #fff;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
+}
+.sobre-foto + p,
+.sobre-foto-hueco + p { text-align: center; }
+/* Recuadro mientras no esté la foto */
+.sobre-foto-hueco {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  margin: 0 0 14px;
+  border: 2px dashed var(--oro);
+  border-radius: 8px;
+  font: .9rem var(--fuente-texto);
+  color: var(--oro-oscuro);
+}
+@keyframes sacar-carta {
+  from { transform: translateY(-24px); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+.sobre-guardar {
+  display: block;
+  margin: 6px auto 0;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--azul-tinta);
+  color: var(--oro-claro);
+  font: 600 .85rem var(--fuente-texto);
+  cursor: pointer;
+}
+.sobre-guardar:disabled { opacity: .6; }
+
 /* Vales */
 .vales { display: grid; gap: 12px; }
 .vale {

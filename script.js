@@ -29,7 +29,7 @@ const PARADAS = [
   { dia: 4,  titulo: "Nuestra historia",  x: 72 },
   { dia: 8,  titulo: "Nuestra playlist",  x: 28 },
   { dia: 12, titulo: "Gracias",           x: 72 },
-  { dia: 16, titulo: "Un mensaje mío",    x: 28 },
+  { dia: 16, titulo: "Ábrelo cuando…",    x: 28 },
   { dia: 20, titulo: "Vales",             x: 72 },
   { dia: 24, titulo: "Llegamos a casa",   x: 40 },
 ];
@@ -202,6 +202,7 @@ function abrirParada(i, boton) {
   prepararVales();
   prepararRuedas();
   prepararSpotify();
+  prepararSobres();
 
   ventana.showModal();
   contenido.scrollTop = 0;
@@ -494,6 +495,202 @@ function prepararSpotify() {
       });
     });
   });
+}
+
+
+/* ---------------------------------------------------------
+   7d. SOBRES "ÁBRELO CUANDO…" (parada 5)
+   Abrir y cerrar los sobres lo hace el propio HTML (<details>).
+   Aquí solo está el botón "Guardar en el móvil": dibuja la carta
+   en una imagen (como un folio) y se la da para guardar.
+   --------------------------------------------------------- */
+
+// Tamaño de la imagen en píxeles (4:5, como una foto de Instagram)
+const IMAGEN_ANCHO = 1080;
+const IMAGEN_ALTO = 1350;
+
+function prepararSobres() {
+  // Si la foto de un sobre todavía no existe, pone un recuadro en su lugar
+  contenido.querySelectorAll(".sobre-foto").forEach(function (foto) {
+    function ponerHueco() {
+      const hueco = document.createElement("div");
+      hueco.className = "sobre-foto-hueco";
+      hueco.textContent = "Aquí irá la foto";
+      foto.replaceWith(hueco);
+    }
+    if (foto.complete && !foto.naturalWidth) ponerHueco();
+    else foto.addEventListener("error", ponerHueco);
+  });
+
+  contenido.querySelectorAll(".sobre").forEach(function (sobre) {
+    // Al abrir el sobre se prepara la imagen ya, para que guardarla sea instantáneo
+    sobre.addEventListener("toggle", function () {
+      if (sobre.open && !sobre.imagen) {
+        crearImagenSobre(sobre).then(function (archivo) { sobre.imagen = archivo; });
+      }
+    });
+
+    const boton = sobre.querySelector(".sobre-guardar");
+    boton.addEventListener("click", function () {
+      if (sobre.imagen) {
+        entregarImagen(sobre.imagen);
+      } else {
+        boton.disabled = true;
+        crearImagenSobre(sobre).then(function (archivo) {
+          sobre.imagen = archivo;
+          boton.disabled = false;
+          entregarImagen(archivo);
+        });
+      }
+    });
+  });
+}
+
+// Le da la imagen: en iPhone abre el menú de compartir (ahí sale "Guardar imagen");
+// en Android y ordenador la descarga directamente.
+function entregarImagen(archivo) {
+  const esIphone = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  if (esIphone && navigator.canShare && navigator.canShare({ files: [archivo] })) {
+    navigator.share({ files: [archivo] }).catch(function () {});   // si cancela, no pasa nada
+    return;
+  }
+  const enlace = document.createElement("a");
+  enlace.href = URL.createObjectURL(archivo);
+  enlace.download = archivo.name;
+  document.body.appendChild(enlace);
+  enlace.click();
+  enlace.remove();
+  setTimeout(function () { URL.revokeObjectURL(enlace.href); }, 10000);
+}
+
+// Parte un texto en líneas que quepan en "ancho" píxeles
+function partirEnLineas(pincel, texto, ancho) {
+  const lineas = [];
+  texto.split("\n").forEach(function (trozo) {
+    let linea = "";
+    trozo.trim().split(/\s+/).forEach(function (palabra) {
+      const prueba = linea ? linea + " " + palabra : palabra;
+      if (pincel.measureText(prueba).width > ancho && linea) {
+        lineas.push(linea);
+        linea = palabra;
+      } else {
+        linea = prueba;
+      }
+    });
+    lineas.push(linea);
+  });
+  return lineas;
+}
+
+// Dibuja la carta del sobre y devuelve un archivo PNG
+async function crearImagenSobre(sobre) {
+  // Espera a que estén cargadas las letras bonitas
+  await Promise.all([
+    document.fonts.load('500 60px "Caveat"'),
+    document.fonts.load('italic 600 80px "Cormorant Garamond"'),
+    document.fonts.load('600 30px "Nunito"'),
+  ]).catch(function () {});
+
+  const cuando = sobre.querySelector(".sobre-cuando").textContent.trim();
+  // Cada párrafo de la carta (los <br> se convierten en saltos de línea)
+  const parrafos = Array.from(sobre.querySelectorAll(".sobre-carta p")).map(function (p) {
+    const temporal = document.createElement("div");
+    temporal.innerHTML = p.innerHTML.replace(/<br\s*\/?>/gi, "\n");
+    return { texto: temporal.textContent.trim(), firma: p.classList.contains("firma") };
+  });
+
+  const lienzo = document.createElement("canvas");
+  lienzo.width = IMAGEN_ANCHO;
+  lienzo.height = IMAGEN_ALTO;
+  const pincel = lienzo.getContext("2d");
+  const margen = 110;
+  const anchoTexto = IMAGEN_ANCHO - margen * 2;
+
+  // Fondo de papel y marco dorado
+  pincel.fillStyle = "#fbf6ec";
+  pincel.fillRect(0, 0, IMAGEN_ANCHO, IMAGEN_ALTO);
+  pincel.strokeStyle = "#e9c77b";
+  pincel.lineWidth = 4;
+  pincel.strokeRect(40, 40, IMAGEN_ANCHO - 80, IMAGEN_ALTO - 80);
+
+  // Cabecera: "ÁBRELO CUANDO…" y el motivo del sobre
+  pincel.textAlign = "center";
+  pincel.textBaseline = "alphabetic";
+  pincel.fillStyle = "#b98d3a";
+  pincel.font = '600 30px "Nunito", sans-serif';
+  pincel.fillText("Á B R E L O   C U A N D O …", IMAGEN_ANCHO / 2, 160);
+  pincel.fillStyle = "#1d2a55";
+  pincel.font = 'italic 600 84px "Cormorant Garamond", Georgia, serif';
+  pincel.fillText(cuando, IMAGEN_ANCHO / 2, 255, anchoTexto);
+  // Corazón pequeño como separador
+  pincel.fillStyle = "#9e2f3c";
+  pincel.font = '36px sans-serif';
+  pincel.fillText("♥", IMAGEN_ANCHO / 2, 330);
+
+  // Si el sobre tiene foto, va debajo del corazón (como una polaroid) y el texto después
+  let arriba = 400;
+  const foto = sobre.querySelector(".sobre-foto");
+  if (foto && foto.complete && foto.naturalWidth) {
+    const maxAncho = anchoTexto;
+    const maxAlto = 560;
+    const escala = Math.min(maxAncho / foto.naturalWidth, maxAlto / foto.naturalHeight);
+    const ancho = foto.naturalWidth * escala;
+    const alto = foto.naturalHeight * escala;
+    const x = (IMAGEN_ANCHO - ancho) / 2;
+    const yFoto = 380;
+    // Marco blanco con sombra
+    pincel.save();
+    pincel.shadowColor = "rgba(0, 0, 0, .18)";
+    pincel.shadowBlur = 24;
+    pincel.shadowOffsetY = 8;
+    pincel.fillStyle = "#fff";
+    pincel.fillRect(x - 16, yFoto - 16, ancho + 32, alto + 32);
+    pincel.restore();
+    pincel.drawImage(foto, x, yFoto, ancho, alto);
+    arriba = yFoto + alto + 60;
+  }
+  const centrado = Boolean(foto && foto.naturalWidth);   // con foto, el texto va centrado
+
+  // El texto: empieza grande y se hace más pequeño hasta que quepa
+  const abajo = IMAGEN_ALTO - 150;
+  let tamano = 60;
+  let bloques;
+  while (true) {
+    pincel.font = '500 ' + tamano + 'px "Caveat", cursive';
+    bloques = parrafos.map(function (parrafo) {
+      return { lineas: partirEnLineas(pincel, parrafo.texto, anchoTexto), firma: parrafo.firma };
+    });
+    const totalLineas = bloques.reduce(function (suma, b) { return suma + b.lineas.length; }, 0);
+    const alto = totalLineas * tamano * 1.3 + (bloques.length - 1) * tamano * 0.6;
+    if (alto <= abajo - arriba || tamano <= 30) break;
+    tamano -= 2;
+  }
+
+  pincel.fillStyle = "#2c2f55";
+  let y = arriba + tamano;
+  bloques.forEach(function (bloque) {
+    let x = margen;
+    pincel.textAlign = "left";
+    if (bloque.firma) { pincel.textAlign = "right"; x = IMAGEN_ANCHO - margen; }
+    if (centrado) { pincel.textAlign = "center"; x = IMAGEN_ANCHO / 2; }
+    bloque.lineas.forEach(function (linea) {
+      pincel.fillText(linea, x, y);
+      y += tamano * 1.3;
+    });
+    y += tamano * 0.6;
+  });
+
+  // Pie
+  pincel.textAlign = "center";
+  pincel.fillStyle = "#a3a2b5";
+  pincel.font = '600 24px "Nunito", sans-serif';
+  pincel.fillText("Para Carli · Adviento 2026", IMAGEN_ANCHO / 2, IMAGEN_ALTO - 80);
+
+  const blob = await new Promise(function (resolver) { lienzo.toBlob(resolver, "image/png"); });
+  const nombre = "abrelo-cuando-" + (sobre.dataset.nombre || "sobre") + ".png";
+  return new File([blob], nombre, { type: "image/png" });
 }
 
 

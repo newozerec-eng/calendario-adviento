@@ -501,8 +501,8 @@ function prepararSpotify() {
 /* ---------------------------------------------------------
    7d. SOBRES "ÁBRELO CUANDO…" (parada 5)
    Abrir y cerrar los sobres lo hace el propio HTML (<details>).
-   Aquí solo está el botón "Guardar en el móvil": dibuja la carta
-   en una imagen (como un folio) y se la da para guardar.
+   Aquí está el botón "Guardar esta carta": dibuja la carta en una
+   imagen (como un folio), la enseña y deja descargarla o compartirla.
    --------------------------------------------------------- */
 
 // Tamaño de la imagen en píxeles (4:5, como una foto de Instagram)
@@ -526,44 +526,53 @@ function prepararSobres() {
     // Al abrir el sobre se prepara la imagen ya, para que guardarla sea instantáneo
     sobre.addEventListener("toggle", function () {
       if (sobre.open && !sobre.imagen) {
-        crearImagenSobre(sobre).then(function (archivo) { sobre.imagen = archivo; });
+        crearImagenSobre(sobre).then(function (archivo) { sobre.imagen = archivo; }).catch(function () {});
       }
     });
 
     const boton = sobre.querySelector(".sobre-guardar");
-    boton.addEventListener("click", function () {
-      if (sobre.imagen) {
-        entregarImagen(sobre.imagen);
-      } else {
-        boton.disabled = true;
-        crearImagenSobre(sobre).then(function (archivo) {
-          sobre.imagen = archivo;
-          boton.disabled = false;
-          entregarImagen(archivo);
-        });
+    boton.addEventListener("click", async function () {
+      const textoBoton = boton.textContent;
+      boton.disabled = true;
+      boton.textContent = "Preparando la carta…";
+      try {
+        if (!sobre.imagen) sobre.imagen = await crearImagenSobre(sobre);
+        abrirVisor(sobre.imagen);
+      } catch (error) {
+        alert("No se ha podido crear la imagen. Haz una captura de pantalla de la carta.");
       }
+      boton.textContent = textoBoton;
+      boton.disabled = false;
     });
   });
 }
 
-// Le da la imagen: en iPhone abre el menú de compartir (ahí sale "Guardar imagen");
-// en Android y ordenador la descarga directamente.
-function entregarImagen(archivo) {
-  const esIphone = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
-    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+// VISOR: enseña la carta como imagen y deja descargarla o compartirla
+const visor = document.getElementById("visor");
+let cartaAbierta = null;   // el archivo de la carta que se está viendo
 
-  if (esIphone && navigator.canShare && navigator.canShare({ files: [archivo] })) {
-    navigator.share({ files: [archivo] }).catch(function () {});   // si cancela, no pasa nada
-    return;
-  }
-  const enlace = document.createElement("a");
-  enlace.href = URL.createObjectURL(archivo);
-  enlace.download = archivo.name;
-  document.body.appendChild(enlace);
-  enlace.click();
-  enlace.remove();
-  setTimeout(function () { URL.revokeObjectURL(enlace.href); }, 10000);
+function abrirVisor(archivo) {
+  cartaAbierta = archivo;
+  const direccion = URL.createObjectURL(archivo);
+  document.getElementById("visor-imagen").src = direccion;
+
+  // Botón de descargar: un enlace normal con el nombre del archivo
+  const descargar = document.getElementById("visor-descargar");
+  descargar.href = direccion;
+  descargar.download = archivo.name;
+
+  // Botón de compartir: solo si el móvil sabe compartir imágenes.
+  // En iPhone es la forma de guardarla en Fotos ("Guardar imagen").
+  const puedeCompartir = Boolean(navigator.canShare && navigator.canShare({ files: [archivo] }));
+  document.getElementById("visor-compartir").hidden = !puedeCompartir;
+
+  visor.showModal();
 }
+
+document.getElementById("visor-compartir").addEventListener("click", function () {
+  navigator.share({ files: [cartaAbierta] }).catch(function () {});   // si cancela, no pasa nada
+});
+document.getElementById("visor-cerrar").addEventListener("click", function () { visor.close(); });
 
 // Parte un texto en líneas que quepan en "ancho" píxeles
 function partirEnLineas(pincel, texto, ancho) {
@@ -586,12 +595,14 @@ function partirEnLineas(pincel, texto, ancho) {
 
 // Dibuja la carta del sobre y devuelve un archivo PNG
 async function crearImagenSobre(sobre) {
-  // Espera a que estén cargadas las letras bonitas
-  await Promise.all([
+  // Espera a que estén cargadas las letras bonitas (3 segundos como mucho)
+  const letras = Promise.all([
     document.fonts.load('500 60px "Caveat"'),
     document.fonts.load('italic 600 80px "Cormorant Garamond"'),
     document.fonts.load('600 30px "Nunito"'),
   ]).catch(function () {});
+  const limite = new Promise(function (resolver) { setTimeout(resolver, 3000); });
+  await Promise.race([letras, limite]);
 
   const cuando = sobre.querySelector(".sobre-cuando").textContent.trim();
   // Cada párrafo de la carta (los <br> se convierten en saltos de línea)

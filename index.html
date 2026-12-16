@@ -13,7 +13,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
+  <!-- IMPORTANTE: el ?v=2 evita que el móvil use un diseño antiguo guardado.
+       Si cambias style.css o script.js, sube el número (v=3, v=4…) aquí
+       y también abajo del todo, en <script src="script.js?v=2">. -->
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -71,6 +74,17 @@
   <dialog class="ventana" id="ventana">
     <button type="button" class="cerrar" id="cerrar" aria-label="Cerrar">&times;</button>
     <div class="ventana-interior" id="ventana-contenido"></div>
+  </dialog>
+
+  <!-- Vista previa de la carta como imagen, con el botón de descargar (parada 5) -->
+  <dialog class="visor" id="visor" aria-label="Tu carta">
+    <button type="button" class="cerrar" id="visor-cerrar" aria-label="Cerrar">&times;</button>
+    <img class="visor-imagen" id="visor-imagen" alt="La carta, lista para guardar">
+    <div class="visor-botones">
+      <a class="visor-descargar" id="visor-descargar">Descargar imagen</a>
+      <button type="button" class="visor-compartir" id="visor-compartir" hidden>Guardar en Fotos o compartir</button>
+    </div>
+    <p class="visor-ayuda">Si no se descarga, mantén pulsada la carta y elige guardar la imagen.</p>
   </dialog>
 
 
@@ -210,7 +224,7 @@
        - Lo de dentro son párrafos <p> normales; el último con class="firma".
        - El data-nombre es el nombre del archivo al guardarlo (una palabra, sin tildes).
        Para añadir un sobre, copia un bloque entero y cámbialo. Para quitarlo, bórralo.
-       El botón "Guardar en el móvil" crea una imagen con el texto: no hay que hacer nada más. -->
+       El botón "Guardar esta carta" crea una imagen con el texto: no hay que hacer nada más. -->
   <template id="parada-5">
     <p class="ventana-fecha">16 de diciembre</p>
     <h2>Ábrelo cuando…</h2>
@@ -227,7 +241,7 @@
             Si no te apetece hablar, también vale, me quedo contigo en silencio el rato que haga falta y con tu espacio hasta q t relajes.</p>
           <p>Esto se pasa, te lo prometo. Y mientras tanto, no estás sola.</p>
           <p class="firma">Te quiero, avisame cuando te recuperes un poco xfa, <br>Marcos</p>
-          <button type="button" class="sobre-guardar">Guardar en el móvil</button>
+          <button type="button" class="sobre-guardar">Guardar esta carta</button>
         </div>
       </details>
 
@@ -239,7 +253,7 @@
           <p>Cierra los ojos e imagina que estoy a tu lado, abrazándote, y que no tienes que pensar en nada más. Respira, chillea. Todo lo demás ya lo pensarás mañana.</p>
           <p>Y si aun así no puedes, escríbeme. Si estoy despierto, te contesto, que seguramente lo esté porque te suelo esperar, pero si no, lo primero que pensaré al despertar será en ti, por si te sirve de algo.</p>
           <p class="firma">Va amor bonanittt, descansa xfa,<br>te quiero</p>
-          <button type="button" class="sobre-guardar">Guardar en el móvil</button>
+          <button type="button" class="sobre-guardar">Guardar esta carta</button>
         </div>
       </details>
 
@@ -251,7 +265,7 @@
           <p>Más que nada que sepas que, aunque estemos enfadados, te sigo queriendo exactamente igual o más. Ninguna pelea es más importante que tú.</p>
           <p>Así que, cuando se nos pase un poco, hablamos. Que de hecho ya me avisarás tú de si estás más tranquila. Y si la culpa es mía, que seguramente si, guarda esto como prueba de que al menos intento arreglarlo.</p>
           <p class="firma">Te quiero (aunque tu ahora me odies),<br>y ninguna pelea va a cambiar eso.</p>
-          <button type="button" class="sobre-guardar">Guardar en el móvil</button>
+          <button type="button" class="sobre-guardar">Guardar esta carta</button>
         </div>
       </details>
 
@@ -263,7 +277,7 @@
           <p>Piensa en la cosa más tonta que hemos hecho juntos. Esa. Ya sabes cuál. ¿A que ya te estás riendo?</p>
           <p>Y si no ha funcionado, llámame y te pongo la voz más ridícula que sé hacer. No me hago responsable.</p>
           <p class="firma">Tu payaso particular,<br>Marcos</p>
-          <button type="button" class="sobre-guardar">Guardar en el móvil</button>
+          <button type="button" class="sobre-guardar">Guardar esta carta</button>
         </div>
       </details>
 
@@ -275,7 +289,7 @@
           <p>Así que te lo digo yo: eres lista, tienes aura y un cuerpazo, eres graciosa y haces que la gente que tienes alrededor esté mejor aunque tu pienses que no o a veces se cabreen un poco. A mí me arreglas cada día en el momento en el que me hablas.</p>
           <p>Ojalá pudieras verte como te veo yo.</p>
           <p class="firma">Te quiero, mejorate que sabes q eres mejor de lo que crees.</p>
-          <button type="button" class="sobre-guardar">Guardar en el móvil</button>
+          <button type="button" class="sobre-guardar">Guardar esta carta</button>
         </div>
       </details>
 
@@ -288,7 +302,7 @@
         <div class="sobre-carta">
           <img class="sobre-foto" src="assets/sobres/hot.jpg" alt="">
           <p>¿Dónde vas? Mejor pídelo directamente, nena.</p>
-          <button type="button" class="sobre-guardar">Guardar en el móvil</button>
+          <button type="button" class="sobre-guardar">Guardar esta carta</button>
         </div>
       </details>
     </div>
@@ -341,6 +355,6 @@
     </div>
   </template>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

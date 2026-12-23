@@ -203,6 +203,7 @@ function abrirParada(i, boton) {
   prepararRuedas();
   prepararSpotify();
   prepararSobres();
+  prepararCarta();
 
   ventana.showModal();
   contenido.scrollTop = 0;
@@ -703,6 +704,84 @@ async function crearImagenSobre(sobre) {
   const nombre = "abrelo-cuando-" + (sobre.dataset.nombre || "sobre") + ".png";
   return new File([blob], nombre, { type: "image/png" });
 }
+
+/* ---------------------------------------------------------
+   7e. CARTA DE LA PARADA 7 ("Llegamos a casa")
+   El botón "Guardar esta carta" genera un PDF con la carta (con la
+   negrita y las letras de la página) y lo descarga directamente.
+   Usa html2canvas y jsPDF, cargados en index.html.
+   --------------------------------------------------------- */
+
+function prepararCarta() {
+  const boton = contenido.querySelector(".carta-guardar");
+  if (!boton) return;
+  boton.addEventListener("click", async function () {
+    const textoBoton = boton.textContent;
+    boton.disabled = true;
+    boton.textContent = "Preparando la carta…";
+    try {
+      const pdf = await crearPdfCarta(contenido.querySelector(".carta"));
+      descargarArchivo(pdf, "carta-navidad.pdf");
+    } catch (error) {
+      alert("No se ha podido crear el PDF. Si estás sin conexión, prueba más tarde.");
+    }
+    boton.textContent = textoBoton;
+    boton.disabled = false;
+  });
+}
+
+// Baja un archivo al dispositivo con un enlace invisible
+function descargarArchivo(blob, nombre) {
+  const direccion = URL.createObjectURL(blob);
+  const enlace = document.createElement("a");
+  enlace.href = direccion;
+  enlace.download = nombre;
+  document.body.appendChild(enlace);
+  enlace.click();
+  enlace.remove();
+  setTimeout(function () { URL.revokeObjectURL(direccion); }, 1000);
+}
+
+// Dibuja la carta (con sus negritas y letras) en una página PDF
+async function crearPdfCarta(carta) {
+  if (!window.html2canvas || !window.jspdf) throw new Error("Faltan las librerías del PDF");
+  // Espera a que estén cargadas las letras (3 segundos como mucho)
+  const letras = Promise.all([
+    document.fonts.load('500 30px "Caveat"'),
+    document.fonts.load('700 30px "Caveat"'),
+    document.fonts.load('italic 600 52px "Cormorant Garamond"'),
+    document.fonts.load('600 16px "Nunito"'),
+  ]).catch(function () {});
+  await Promise.race([letras, new Promise(function (r) { setTimeout(r, 3000); })]);
+
+  // Una hoja aparte con el mismo aspecto de la carta, fuera de la pantalla
+  const hoja = document.createElement("div");
+  hoja.style.cssText = "position:fixed;left:-10000px;top:0;width:800px;padding:50px;box-sizing:border-box;background:#fbf6ec;";
+  hoja.innerHTML =
+    '<div style="border:3px solid #e9c77b;padding:48px 56px;box-sizing:border-box;">' +
+      '<p style="margin:0;text-align:center;font-family:Nunito,sans-serif;font-weight:600;letter-spacing:.3em;color:#b98d3a;font-size:16px;">PARA CARLI</p>' +
+      '<h1 style="margin:10px 0 0;text-align:center;font-family:\'Cormorant Garamond\',Georgia,serif;font-style:italic;font-weight:600;font-size:52px;color:#1d2a55;">Llegamos a casa</h1>' +
+      '<p style="margin:12px 0 30px;text-align:center;color:#9e2f3c;font-size:26px;">♥</p>' +
+      '<div class="carta" style="font-size:27px;line-height:1.35;"></div>' +
+      '<p style="margin:30px 0 0;text-align:center;font-family:Nunito,sans-serif;font-size:15px;color:#a3a2b5;">Para Carli · Adviento 2026</p>' +
+    '</div>';
+  hoja.querySelector(".carta").innerHTML = carta.innerHTML;
+  document.body.appendChild(hoja);
+
+  try {
+    const lienzo = await html2canvas(hoja, { scale: 2, backgroundColor: "#fbf6ec" });
+    const ancho = lienzo.width / 2;
+    const alto = lienzo.height / 2;
+    const { jsPDF } = window.jspdf;
+    // La página tiene el mismo tamaño que la carta: queda todo en una hoja
+    const pdf = new jsPDF({ unit: "px", format: [ancho, alto], orientation: "portrait" });
+    pdf.addImage(lienzo.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, ancho, alto);
+    return pdf.output("blob");
+  } finally {
+    hoja.remove();
+  }
+}
+
 
 
 /* ---------------------------------------------------------

@@ -11,12 +11,12 @@
   <!-- Tipografías (Google Fonts). Si no cargan, se usan las del sistema. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
 
   <!-- IMPORTANTE: el ?v=2 evita que el móvil use un diseño antiguo guardado.
        Si cambias style.css o script.js, sube el número (v=3, v=4…) aquí
        y también abajo del todo, en <script src="script.js?v=2">. -->
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -314,26 +314,31 @@
   <template id="parada-6">
     <p class="ventana-fecha">20 de diciembre</p>
     <h2>Vales para canjear</h2>
-    <p class="nota">Toca un vale para canjearlo y mándame una captura.</p>
+    <p class="nota">Sé que no siempre tengo buenos planes para ti ni nada de eso, pero tengo muchos pendientes contigo, así que tengo una lista, bueno, me gustaría que la vieras, y la que elijas va a ser lo próximo que hagamos (o al menos voy a intentar que sea así).</p>
+    <p class="nota">Toca un plan para canjearlo y mándame una captura o me lo dices.</p>
     <div class="vales">
-      <button type="button" class="vale" data-vale="cena">
-        <span class="vale-titulo">Una cena</span>
-        <span class="vale-texto">Donde tú elijas, invito yo.</span>
+      <button type="button" class="vale" data-vale="sushi">
+        <span class="vale-titulo">Ir a un sushi</span>
         <span class="vale-estado"></span>
       </button>
-      <button type="button" class="vale" data-vale="masaje">
-        <span class="vale-titulo">Un masaje</span>
-        <span class="vale-texto">Sin prisa y sin quejarme.</span>
+      <button type="button" class="vale" data-vale="oceanografic">
+        <span class="vale-titulo">Oceanogràfic</span>
         <span class="vale-estado"></span>
       </button>
-      <button type="button" class="vale" data-vale="peli">
-        <span class="vale-titulo">Tarde de peli</span>
-        <span class="vale-texto">Eliges tú, aunque sea la de siempre.</span>
+      <button type="button" class="vale" data-vale="torres">
+        <span class="vale-titulo">Torres de Quart</span>
         <span class="vale-estado"></span>
       </button>
-      <button type="button" class="vale" data-vale="deseo">
-        <span class="vale-titulo">Un deseo</span>
-        <span class="vale-texto">Lo que quieras (dentro de lo razonable).</span>
+      <button type="button" class="vale" data-vale="tiktok">
+        <span class="vale-titulo">Hacer vídeos de tt</span>
+        <span class="vale-estado"></span>
+      </button>
+      <button type="button" class="vale" data-vale="atardecer">
+        <span class="vale-titulo">Ver el atardecer en el parque</span>
+        <span class="vale-estado"></span>
+      </button>
+      <button type="button" class="vale" data-vale="arcade">
+        <span class="vale-titulo">Ir a un arcade</span>
         <span class="vale-estado"></span>
       </button>
     </div>
@@ -345,16 +350,22 @@
     <h2>Llegamos a casa</h2>
     <div class="carta">
       <p>Carli:</p>
-      <p>Aquí va la carta larga (texto de ejemplo). Puedes poner todos los párrafos que quieras: cada uno entre &lt;p&gt; y &lt;/p&gt;.</p>
-      <p>Segundo párrafo de ejemplo.</p>
-      <p class="firma">Feliz Navidad,<br>[tu nombre]</p>
+      <p>Vale primero de todo buenasss, q no se si esto lo estaras leyendo x la mañana o q. Nada solo decirte q bueno esto se supone q es una carta asi bonitilla, pero t aviso de q me la va a pelar si esta bien escrita o no, yo solo voy a escribir y q salga lo q tenga q salir. Tambien te queria decir q bueno, te haria esta carta a mano, pero como mi letra es una mierda prefiero q minimo la puedas leer x aqui, asi q imaginalo como si esto estuviese escrito a mano y ya.</p>
+      <p>Bueno ya fuera coñas la idea de esto es darte las gracias, aunq creo q ya te las he dado alguna vez quiero q quede escrito en algun sitio. Basicamente dartelas porque realmente pienso q eres lo mas importante q me ha pasado este año y tengo muy buenas razones para creerlo.</p>
+      <p>Simplemente se q aveces no soy facil de tratar... Mi abuelo es facha, soy un poco bastante depresivo aveces(aunq de hecho tu me has ayudado a no serlo tanto), se nos complican algunas cosas x la diferencia de altura, soy medio bipolar, no vocalizo, soy timido, y por ultimo y para resumir, bastantes veces resto mas de lo q sumo.</p>
+      <p>Se q soy pesado, pero gracias a q a pesar de todo eso te has quedado a mi lado, ahora se  q realmente me quieres, y mas importante, se q <strong>te amo</strong>. Para mi todo lo q has hecho por mi alguna vez y lo q haras es una barbaridad. De hecho aunq siempre digas q t sale mal o q no lo demuestras o q no lo parece, creeme q si lo parece, la minima cosa para mi ya es mucho sinceramente, porque yo lo unico q necesito realmente es q te quedes ahi como lo has hecho este poco tiempo q llevamos.</p>
+      <p> A lo mejor t estoy pidiendo mucho o ns, pero lo digo porque sinceramente solo quiero q t qedes y disfrutemos juntos todo lo q hacemos como lo hacemos hasta ahora. Los planes q tenemos, aunq no sean los mejores, siempre los disfruto, y quiero seguir disfrutandolos por lo q me queda de vida.</p>
+      <p>Solo quiero q a partir de ahora intentes verte como yo te veo, porque tu aunq dices q t sale mal casi todo, q no estas haciendo nada, que estas fea o lo q sea... Para mi eres la persona mas graciosa, divertida, atractiva, valiente, animada y alegre q conozco. Me quedo muy corto con esto q t estoy diciendo, pero para resumirlo, eres el <strong>mejor tipo de persona</strong> q existe, te efuerzas y t matas por lo q t importa, sea x voley o x las personas q mas quieres, ayudas a quien lo necesita aunq t hayan hecho putadas o esteis enfadados, y aunq tengas vergüenza muchas veces sabemos tu y yo q eres mas q capaz de hacer de todo</p>
+      <p>Bueno me habre repetido mucho seguramente, como siempre. Tampoco es todo o q te quiero decir pero es q en una carta asi no creo q quepa todo, asi q ya t lo ire diciendo cuando vaya pasando el tiempo. <br> Solo t pido q me dejes <strong>disfrutar</strong> mas de ti y <strong>contigo</strong> durante todo el tiempo q puedas y q confies un poco mas en ti xfa.</p>
+      <p>(El regalo ya t lo doy cuando nos veamos.)</p>
+      <p class="firma">Feliz Navidad. <strong>Te amo</strong>.</p>
     </div>
-    <div class="pista">
-      <p class="pista-titulo">Tu pista</p>
-      <p>Busca donde guardamos… (pista de ejemplo)</p>
-    </div>
+    <button type="button" class="sobre-guardar carta-guardar">Guardar esta carta</button>
   </template>
 
-  <script src="script.js?v=2"></script>
+  <!-- Librerías para hacer el PDF de la carta (parada 7) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

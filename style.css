@@ -378,6 +378,8 @@ h1 {
   color: #2c2f55;
 }
 .carta p { margin: 0 0 .7em; }
+/* Palabras destacadas de la carta: más gruesas, más grandes y en granate */
+.carta strong { font-weight: 700; font-size: 1.15em; color: #9e2f3c; }
 .firma { text-align: right; }
 
 /* Fotos tipo polaroid */
